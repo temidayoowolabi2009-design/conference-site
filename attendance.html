@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/shared.js" defer></script>
+    <script src="js/attendance.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TechConf 2027 Registration</h1>
+
+            <!-- Progress bar: step 1 done, step 2 active -->
+            <ol class="progress">
+                <li class="done"><span>1</span>Personal</li>
+                <li class="active"><span>2</span>Attendance</li>
+                <li><span>3</span>Requirements</li>
+                <li><span>4</span>Review</li>
+            </ol>
+        </header>
+
+        <main>
+            <h2>Attendance</h2>
+
+            <form id="attendanceForm" action="physical.html" method="get" novalidate>
+
+                <!-- Attendance type: a radio group -->
+                <div class="field">
+                    <p class="field-label" id="attendanceLabel">Attendance type <span class="req">*</span></p>
+                    <div class="control">
+                        <fieldset id="attendance" aria-labelledby="attendanceLabel" aria-describedby="attendanceError">
+                            <label class="choice"><input type="radio" name="attendance" value="Physical"> Physical (in person)</label>
+                            <label class="choice"><input type="radio" name="attendance" value="Virtual"> Virtual (online)</label>
+                        </fieldset>
+                        <p class="error" id="attendanceError"></p>
+                    </div>
+                </div>
+
+                <!-- Only shown when Physical is chosen -->
+                <div id="arrivalFields" hidden>
+                    <div class="field">
+                        <label for="arrivalDate">Arrival date <span class="req">*</span></label>
+                        <div class="control">
+                            <!-- Only the event dates can be picked -->
+                            <select id="arrivalDate" name="arrivalDate" required disabled aria-describedby="arrivalDateError">
+                                <option value="">Select a day</option>
+                                <option>Wednesday 14 April 2027</option>
+                                <option>Thursday 15 April 2027</option>
+                                <option>Friday 16 April 2027</option>
+                            </select>
+                            <p class="error" id="arrivalDateError"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="arrivalTime">Preferred arrival time <span class="req">*</span></label>
+                        <div class="control">
+                            <input type="time" id="arrivalTime" name="arrivalTime" required disabled aria-describedby="arrivalTimeError">
+                            <p class="error" id="arrivalTimeError"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Talks: tick a box and its slider appears underneath -->
+                <div class="field">
+                    <p class="field-label" id="talksLabel">Talks <span class="req">*</span></p>
+                    <div class="control">
+                        <fieldset id="talks" aria-labelledby="talksLabel" aria-describedby="talksError">
+                            <label class="choice"><input type="checkbox" id="web" name="talks" value="Web Development"> Web Development</label>
+                            <div class="level" id="webBox" hidden>
+                                <label for="webLevel">Your experience</label>
+                                <input type="range" id="webLevel" min="0" max="10" value="0">
+                                <span id="webLevelText">Complete beginner</span>
+                            </div>
+                            <label class="choice"><input type="checkbox" id="mobile" name="talks" value="Mobile Application Development"> Mobile Application Development</label>
+                            <div class="level" id="mobileBox" hidden>
+                                <label for="mobileLevel">Your experience</label>
+                                <input type="range" id="mobileLevel" min="0" max="10" value="0">
+                                <span id="mobileLevelText">Complete beginner</span>
+                            </div>
+                            <label class="choice"><input type="checkbox" id="ai" name="talks" value="Artificial Intelligence"> Artificial Intelligence</label>
+                            <div class="level" id="aiBox" hidden>
+                                <label for="aiLevel">Your experience</label>
+                                <input type="range" id="aiLevel" min="0" max="10" value="0">
+                                <span id="aiLevelText">Complete beginner</span>
+                            </div>

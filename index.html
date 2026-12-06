@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/shared.js" defer></script>
+    <script src="js/personal.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TechConf 2027 Registration</h1>
+
+            <!-- Progress bar: step 1 is active -->
+            <ol class="progress">
+                <li class="active"><span>1</span>Personal</li>
+                <li><span>2</span>Attendance</li>
+                <li><span>3</span>Requirements</li>
+                <li><span>4</span>Review</li>
+            </ol>
+        </header>
+
+        <main>
+            <h2>Personal Information</h2>
+            <p class="key">Fields marked <span class="req">*</span> are required.</p>
+
+            <!-- novalidate turns off the browser's own error bubbles -->
+            <form id="personalForm" action="attendance.html" method="get" novalidate>
+
+                <div class="field">
+                    <label for="firstName">First name <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="text" id="firstName" name="firstName" required aria-describedby="firstNameError">
+                        <p class="error" id="firstNameError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="surname">Surname <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="text" id="surname" name="surname" required aria-describedby="surnameError">
+                        <p class="error" id="surnameError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="email" id="email" name="email" required aria-describedby="emailError">
+                        <p class="error" id="emailError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Telephone number <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="tel" id="phone" name="phone" required aria-describedby="phoneError">
+                        <p class="error" id="phoneError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of birth (DD/MM/YYYY) <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="text" id="dob" name="dob" required aria-describedby="dobError">
+                        <p class="error" id="dobError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="website">Personal or portfolio website <span class="opt">(optional)</span></label>
+                    <div class="control">
+                        <input type="url" id="website" name="website" aria-describedby="websiteError">
+                        <p class="error" id="websiteError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="nationality">Nationality <span class="req">*</span></label>
+                    <div class="control">
+                        <!-- Empty first option so required can fail -->
+                        <select id="nationality" name="nationality" required aria-describedby="nationalityError">
+                            <option value="">Select a country</option>
+                            <option>Australia</option>
+                            <option>Brazil</option>
+                            <option>Canada</option>
+                            <option>China</option>
+                            <option>France</option>
+                            <option>Germany</option>
+                            <option>Ghana</option>
+                            <option>India</option>
+                            <option>Ireland</option>
+                            <option>Italy</option>
+                            <option>Japan</option>
+                            <option>Kenya</option>
+                            <option>Netherlands</option>
+                            <option>Nigeria</option>
+                            <option>Poland</option>
+                            <option>Portugal</option>
+                            <option>South Africa</option>
+                            <option>Spain</option>
+                            <option>United Kingdom</option>
+                            <option>United States</option>
+                        </select>
+                        <p class="error" id="nationalityError"></p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit">Continue</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

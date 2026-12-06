@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review and Submit | TechConf 2027 Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/shared.js" defer></script>
+    <script src="js/review.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TechConf 2027 Registration</h1>
+            <ol class="progress" aria-label="Registration progress">
+                <li class="done"><span>1</span>Personal</li>
+                <li class="done"><span>2</span>Attendance</li>
+                <li class="done"><span>3</span>Requirements</li>
+                <li class="active" aria-current="step"><span>4</span>Review</li>
+            </ol>
+        </header>
+
+        <main>
+            <h2>Review and Submit</h2>
+            <p class="key">Fields marked <span class="req">*</span> are required.</p>
+
+            <form id="reviewForm" action="submitted.html" method="get" novalidate>
+
+                <!-- TODO: fields for this page go here, same pattern as index.html -->
+
+                <div class="actions">
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
