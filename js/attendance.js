@@ -1,6 +1,4 @@
-// attendance.js - Attendance form (page 2)
 
-// 1. Get the form and its fields
 const form = document.getElementById("attendanceForm");
 const attendanceGroup = document.getElementById("attendance");
 const arrivalFields = document.getElementById("arrivalFields");
@@ -11,7 +9,7 @@ const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
 const talkBoxes = document.querySelectorAll('input[name="talks"]');
 const sliders = document.querySelectorAll('input[type="range"]');
 
-// 2. Which attendance type is picked? ("" if none yet)
+
 function getAttendance() {
     const chosen = document.querySelector('input[name="attendance"]:checked');
     if (chosen === null) {
@@ -20,8 +18,6 @@ function getAttendance() {
     return chosen.value;
 }
 
-// 3. Show the arrival fields only for Physical.
-// Hidden fields are also disabled, so they aren't checked or sent.
 function showArrivalFields() {
     const physical = getAttendance() === "Physical";
     arrivalFields.hidden = !physical;
@@ -29,36 +25,16 @@ function showArrivalFields() {
     arrivalTime.disabled = !physical;
 }
 
-// 4. Show a talk's slider only when its box is ticked.
-// Naming rule: box "web" -> slider box "webBox"
 function showSlider(event) {
     const box = event.target;
     document.getElementById(box.id + "Box").hidden = !box.checked;
 }
 
-// 5. Turn a slider number into words
-function levelText(value) {
-    if (value === 0) {
-        return "Complete beginner";
-    } else if (value <= 3) {
-        return "Some experience";
-    } else if (value <= 6) {
-        return "Intermediate";
-    } else if (value <= 9) {
-        return "Experienced";
-    } else {
-        return "Advanced";
-    }
-}
-
-// Update the words as the slider moves.
-// Naming rule: slider "webLevel" -> text "webLevelText"
 function updateLevel(event) {
     const slider = event.target;
     document.getElementById(slider.id + "Text").textContent = levelText(Number(slider.value));
 }
 
-// 6. One validate function per field
 function validateAttendance() {
     if (getAttendance() === "") {
         return invalid(attendanceGroup, "Choose Physical or Virtual.");
@@ -78,7 +54,7 @@ function validateArrivalDate() {
 
 function validateArrivalTime() {
     if (getAttendance() !== "Physical") {
-        return valid(arrivalTime);   // not needed for Virtual
+        return valid(arrivalTime);   
     }
     if (arrivalTime.value === "") {
         return invalid(arrivalTime, "Enter the time you expect to arrive, e.g. 09:30.");
@@ -95,7 +71,6 @@ function validateTalks() {
     return valid(talksGroup);
 }
 
-// 7. Check every field
 function validateForm() {
     const ok1 = validateAttendance();
     const ok2 = validateArrivalDate();
@@ -104,7 +79,6 @@ function validateForm() {
     return ok1 && ok2 && ok3 && ok4;
 }
 
-// 8. When Continue is pressed
 let submitted = false;
 
 function handleSubmit(event) {
@@ -115,7 +89,6 @@ function handleSubmit(event) {
         return;
     }
 
-    // Save each ticked talk with its slider value, e.g. { "Web Development": 5 }
     const talks = {};
     for (const box of talkBoxes) {
         if (box.checked) {
@@ -131,20 +104,17 @@ function handleSubmit(event) {
     };
     sessionStorage.setItem("attendance", JSON.stringify(answers));
 
-    // Virtual attendees skip the physical requirements page
     if (getAttendance() === "Virtual") {
         form.action = "review.html";
     }
 }
 
-// After the first Continue, re-check every time something changes
 function reValidateForm() {
     if (submitted) {
         validateForm();
     }
 }
 
-// 9. Listeners
 for (const radio of attendanceRadios) {
     radio.addEventListener("change", showArrivalFields);
 }

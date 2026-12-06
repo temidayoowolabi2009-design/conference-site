@@ -1,5 +1,4 @@
 
-// 1. Get the form and its fields
 const form = document.getElementById("personalForm");
 const firstName = document.getElementById("firstName");
 const surname = document.getElementById("surname");
@@ -9,12 +8,10 @@ const dob = document.getElementById("dob");
 const website = document.getElementById("website");
 const nationality = document.getElementById("nationality");
 
-// 2. Regular expressions
 const emailPattern = /^\S+@\S+\.\S+$/;     // text@text.text
 const phonePattern = /^\+?[0-9 ]{7,17}$/;  // optional +, then digits and spaces
 const dobPattern = /^\d{2}\/\d{2}\/\d{4}$/;  // DD/MM/YYYY
 
-// 3. One function per field
 function validateFirstName() {
     if (firstName.value.trim() === "") {
         return invalid(firstName, "Enter your first name.");
@@ -57,21 +54,16 @@ function validateDob() {
         return invalid(dob, "Type your date of birth as DD/MM/YYYY, e.g. 25/03/2004.");
     }
 
-    // Split "25/03/2004" into day, month and year
     const parts = dob.value.split("/");
     const day = Number(parts[0]);
     const month = Number(parts[1]);
     const year = Number(parts[2]);
 
-    // Months in JavaScript start at 0, so take 1 away.
-    // If the date doesn't exist (like 31/02), JavaScript rolls it over,
-    // so the day or month won't match what was typed.
     const birth = new Date(year, month - 1, day);
     if (birth.getDate() !== day || birth.getMonth() !== month - 1) {
         return invalid(dob, "That date doesn't exist. Check the day and month.");
     }
 
-    // Work out the date of their 18th birthday and compare it with today
     const eighteenth = new Date(year + 18, month - 1, day);
     if (eighteenth > new Date()) {
         return invalid(dob, "You must be at least 18 years old to register.");
@@ -80,7 +72,7 @@ function validateDob() {
 }
 
 function validateWebsite() {
-    // Optional, so empty is fine
+
     if (website.value !== "" && website.validity.typeMismatch) {
         return invalid(website, "Enter a full web address starting with https://, or leave it blank.");
     }
@@ -94,7 +86,6 @@ function validateNationality() {
     return valid(nationality);
 }
 
-// 4. Check every field (each one runs so every message shows)
 function validateForm() {
     const ok1 = validateFirstName();
     const ok2 = validateSurname();
@@ -106,17 +97,16 @@ function validateForm() {
     return ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7;
 }
 
-// 5. When Continue is pressed
 let submitted = false;
 
 function handleSubmit(event) {
     submitted = true;
     if (!validateForm()) {
-        event.preventDefault();   // stop the form going to the next page
+        event.preventDefault();   
         focusFirstError(form);
         return;
     }
-    // Everything is valid: save the answers for the review page
+    
     const answers = {
         firstName: firstName.value,
         surname: surname.value,
@@ -129,7 +119,6 @@ function handleSubmit(event) {
     sessionStorage.setItem("personal", JSON.stringify(answers));
 }
 
-// 6. After the first Continue, re-check every time something changes
 function reValidateForm() {
     if (submitted) {
         validateForm();
