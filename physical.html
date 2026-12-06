@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Additional Requirements | TechConf 2027 Registration</title>
+    <title>Additional Requirements</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/shared.js" defer></script>
     <script src="js/physical.js" defer></script>
@@ -12,23 +12,94 @@
     <div class="container">
         <header>
             <h1>TechConf 2027 Registration</h1>
-            <ol class="progress" aria-label="Registration progress">
+
+            <!-- Progress bar: steps 1-2 done, step 3 active -->
+            <ol class="progress">
                 <li class="done"><span>1</span>Personal</li>
                 <li class="done"><span>2</span>Attendance</li>
-                <li class="active" aria-current="step"><span>3</span>Requirements</li>
+                <li class="active"><span>3</span>Requirements</li>
                 <li><span>4</span>Review</li>
             </ol>
         </header>
 
         <main>
             <h2>Additional Requirements</h2>
-            <p class="key">Fields marked <span class="req">*</span> are required.</p>
 
             <form id="physicalForm" action="review.html" method="get" novalidate>
 
-                <!-- TODO: fields for this page go here, same pattern as index.html -->
+                <div class="field">
+                    <label for="passport">Passport number <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="text" id="passport" name="passport" maxlength="9" required aria-describedby="passportError">
+                        <p class="error" id="passportError"></p>
+                    </div>
+                </div>
+
+                <!-- Photo: accept only suggests images, the JS checks type and size -->
+                <div class="field">
+                    <label for="photo">Photo for your badge <span class="opt">(optional)</span></label>
+                    <div class="control">
+                        <input type="file" id="photo" name="photo" accept="image/*" aria-describedby="photoError">
+                        <p class="error" id="photoError"></p>
+                        <img id="preview" alt="Preview of your badge photo" hidden>
+                    </div>
+                </div>
+
+                <!-- Dietary requirements: a radio group -->
+                <div class="field">
+                    <p class="field-label" id="dietLabel">Dietary requirements <span class="req">*</span></p>
+                    <div class="control">
+                        <fieldset id="diet" aria-labelledby="dietLabel" aria-describedby="dietError">
+                            <label class="choice"><input type="radio" name="diet" value="None"> None</label>
+                            <label class="choice"><input type="radio" name="diet" value="Vegetarian"> Vegetarian</label>
+                            <label class="choice"><input type="radio" name="diet" value="Vegan"> Vegan</label>
+                            <label class="choice"><input type="radio" name="diet" value="Gluten-free"> Gluten-free</label>
+                            <label class="choice"><input type="radio" name="diet" value="Other"> Other</label>
+                        </fieldset>
+                        <p class="error" id="dietError"></p>
+                    </div>
+                </div>
+
+                <!-- Only shown when Other is chosen -->
+                <div class="field" id="dietOtherField" hidden>
+                    <label for="dietOther">Please describe your dietary requirements <span class="req">*</span></label>
+                    <div class="control">
+                        <input type="text" id="dietOther" name="dietOther" required disabled aria-describedby="dietOtherError">
+                        <p class="error" id="dietOtherError"></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="accessibility">Accessibility requirements <span class="opt">(optional)</span></label>
+                    <div class="control">
+                        <textarea id="accessibility" name="accessibility" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="comments">Additional comments <span class="opt">(optional)</span></label>
+                    <div class="control">
+                        <textarea id="comments" name="comments" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="badgeColour">Preferred badge colour <span class="opt">(optional)</span></label>
+                    <div class="control">
+                        <select id="badgeColour" name="badgeColour">
+                            <option value="">No preference</option>
+                            <option>Blue</option>
+                            <option>Green</option>
+                            <option>Orange</option>
+                            <option>Purple</option>
+                            <option>Red</option>
+                            <option>Yellow</option>
+                        </select>
+                    </div>
+                </div>
 
                 <div class="actions">
+                    <a href="attendance.html" class="back">Back</a>
                     <button type="submit">Continue</button>
                 </div>
             </form>

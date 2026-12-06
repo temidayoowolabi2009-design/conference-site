@@ -1,4 +1,3 @@
-// personal.js - Personal Information form (page 1)
 
 // 1. Get the form and its fields
 const form = document.getElementById("personalForm");
@@ -12,7 +11,7 @@ const nationality = document.getElementById("nationality");
 
 // 2. Regular expressions
 const emailPattern = /^\S+@\S+\.\S+$/;     // text@text.text
-const phonePattern = /^\+[0-9 ]{8,17}$/;   // starts with +, then digits and spaces
+const phonePattern = /^\+?[0-9 ]{7,17}$/;  // optional +, then digits and spaces
 const dobPattern = /^\d{2}\/\d{2}\/\d{4}$/;  // DD/MM/YYYY
 
 // 3. One function per field
@@ -45,7 +44,7 @@ function validatePhone() {
         return invalid(phone, "Enter your telephone number.");
     }
     if (!phonePattern.test(phone.value)) {
-        return invalid(phone, "Start with + and your country code, e.g. +353 87 123 4567.");
+        return invalid(phone, "Use numbers only, e.g. 087 123 4567 or +353 87 123 4567.");
     }
     return valid(phone);
 }

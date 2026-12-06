@@ -21,3 +21,18 @@ function focusFirstError(form) {
         field.focus();
     }
 }
+// Turn a slider number (0-10) into words.
+// Used by attendance.js and review.js
+function levelText(value) {
+    if (value === 0) {
+        return "Complete beginner";
+    } else if (value <= 3) {
+        return "Some experience";
+    } else if (value <= 6) {
+        return "Intermediate";
+    } else if (value <= 9) {
+        return "Experienced";
+    } else {
+        return "Advanced";
+    }
+}
